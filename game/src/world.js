@@ -99,7 +99,7 @@ export class World {
     this.addHideout(hideKind, chunkStart + randomRange(rng, 60, 380), hideKind === 'cornrow' ? 170 : 120);
     // Scenery: pumpkins, trees, fences, a barn early on, kitchen windows late.
     const decorKinds = stage === 2
-      ? ['window', 'pot-rack', 'pumpkin']
+      ? ['pot-rack', 'pumpkin', 'pot-rack']
       : stage === 1
         ? ['corn-stalk', 'scarecrow-post', 'pumpkin']
         : ['tree', 'barn', 'pumpkin', 'fence-post'];

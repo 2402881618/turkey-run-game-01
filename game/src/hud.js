@@ -52,6 +52,7 @@ export function drawHUD(ctx, hud) {
   ctx.font = 'bold 22px Georgia, serif';
   ctx.fillText(`SCORE ${hud.score}`, 20, 32);
   drawHearts(ctx, hud.hearts);
+  ctx.fillStyle = '#fff3c4';
   ctx.textAlign = 'center';
   ctx.font = 'bold 24px Georgia, serif';
   ctx.fillText(`${Math.floor(hud.distanceM)} m  ·  ${STAGE_NAMES[hud.stage]}`, CANVAS_WIDTH / 2, 32);
@@ -96,23 +97,33 @@ export function drawHUD(ctx, hud) {
   ctx.fillText(hud.muted ? 'M: sound OFF' : 'M: sound on · P: pause', CANVAS_WIDTH - 16, CANVAS_HEIGHT - 20);
 
   if (hud.spottedFlash > 0) {
-    ctx.fillStyle = `rgba(217, 58, 43, ${Math.min(0.85, hud.spottedFlash)})`;
+    ctx.fillStyle = 'rgba(20, 10, 6, 0.6)';
+    roundRect(ctx, CANVAS_WIDTH / 2 - 260, 132, 520, 92, 12);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255, 107, 74, ${Math.min(1, hud.spottedFlash)})`;
     ctx.font = 'bold 44px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('SPOTTED!', CANVAS_WIDTH / 2, 170);
+    ctx.fillStyle = '#fff3c4';
     ctx.font = 'bold 20px Georgia, serif';
     ctx.fillText('RUN! He is sprinting!', CANVAS_WIDTH / 2, 202);
   } else if (hud.farmerLooking) {
+    ctx.fillStyle = 'rgba(20, 10, 6, 0.6)';
+    roundRect(ctx, CANVAS_WIDTH / 2 - 260, hud.banner ? 168 : 118, 520, 44, 12);
+    ctx.fill();
     ctx.fillStyle = '#fff3c4';
     ctx.font = 'bold 26px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('He is looking… HIDE! (hold ↓)', CANVAS_WIDTH / 2, 150);
+    ctx.fillText('He is looking… HIDE! (hold ↓)', CANVAS_WIDTH / 2, hud.banner ? 198 : 148);
   }
   if (hud.banner) {
-    ctx.fillStyle = '#fff3c4';
+    ctx.fillStyle = 'rgba(20, 10, 6, 0.6)';
+    roundRect(ctx, CANVAS_WIDTH / 2 - 260, 118, 520, 44, 12);
+    ctx.fill();
+    ctx.fillStyle = '#ffd24d';
     ctx.font = 'bold 30px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText(hud.banner, CANVAS_WIDTH / 2, 150);
+    ctx.fillText(hud.banner, CANVAS_WIDTH / 2, 148);
   }
 }
 

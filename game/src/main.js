@@ -22,6 +22,7 @@ const params = new URLSearchParams(window.location.search);
 const seed = Number(params.get('seed') ?? 1) || 1;
 const input = new Input(canvas);
 const game = new Game(canvas, input, seed);
+window.__game = game; // playtests and screenshots read state from here
 
 const staged = applyShotStaging(game, params);
 const statusLine = document.getElementById('status');

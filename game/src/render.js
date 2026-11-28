@@ -132,8 +132,15 @@ function drawGround(ctx, stage, scrollX) {
   }
 }
 
-export function drawHideout(ctx, hideout, screenX) {
+export function drawHideout(ctx, hideout, screenX, showLabel = true) {
   const { kind, width } = hideout;
+  const label = (text, y) => {
+    if (!showLabel) return;
+    ctx.fillStyle = '#fff3c4';
+    ctx.font = 'bold 15px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, screenX + width / 2, y);
+  };
   if (kind === 'haystack') {
     ctx.fillStyle = '#d9a83c';
     ctx.beginPath();
@@ -152,7 +159,7 @@ export function drawHideout(ctx, hideout, screenX) {
     ctx.fillStyle = '#fff3c4';
     ctx.font = 'bold 15px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('HAY — hold ↓ to hide', screenX + width / 2, GROUND_Y - 118);
+    label('HAY — hold ↓ to hide', GROUND_Y - 168);
   } else if (kind === 'cornrow') {
     for (let i = 0; i < 7; i += 1) {
       const stalkX = screenX + 12 + i * (width / 7);
@@ -171,7 +178,7 @@ export function drawHideout(ctx, hideout, screenX) {
     ctx.fillStyle = '#fff3c4';
     ctx.font = 'bold 15px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CORN — hold ↓ to hide', screenX + width / 2, GROUND_Y - 178);
+    label('CORN — hold ↓ to hide', GROUND_Y - 178);
   } else {
     // oven-shadow: the cool dark gap beside a hot oven.
     ctx.fillStyle = 'rgba(20, 10, 6, 0.55)';
@@ -179,7 +186,7 @@ export function drawHideout(ctx, hideout, screenX) {
     ctx.fillStyle = '#fff3c4';
     ctx.font = 'bold 15px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('SHADOW — hold ↓ to hide', screenX + width / 2, GROUND_Y - 128);
+    label('SHADOW — hold ↓ to hide', GROUND_Y - 128);
   }
 }
 

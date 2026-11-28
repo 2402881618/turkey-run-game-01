@@ -284,9 +284,20 @@ export class Game {
 
     // World-space things, drawn back to front.
     const toScreen = (worldX) => worldX - cameraX;
+    // Only the nearest hiding spot ahead of the turkey gets its hint label,
+    // so the labels never pile up on each other.
+    let nearestHideout = null;
+    let nearestHideoutDistance = Infinity;
+    for (const hideout of this.world.hideouts) {
+      const ahead = hideout.x + hideout.width - this.turkey.worldX;
+      if (ahead > -40 && ahead < nearestHideoutDistance) {
+        nearestHideout = hideout;
+        nearestHideoutDistance = ahead;
+      }
+    }
     for (const hideout of this.world.hideouts) {
       const sx = toScreen(hideout.x);
-      if (sx > -220 && sx < CANVAS_WIDTH + 60) drawHideout(ctx, hideout, sx);
+      if (sx > -220 && sx < CANVAS_WIDTH + 60) drawHideout(ctx, hideout, sx, hideout === nearestHideout);
     }
     for (const decoration of this.world.decorations) {
       const sx = toScreen(decoration.x);
@@ -310,9 +321,10 @@ export class Game {
     }
 
     // The farmer and the turkey, with a title-screen cameo for both.
+    // The cameo stands clear of the centred title panel (240..1040).
     if (this.state === 'title') {
-      const idleTurkey = { ...this.turkey, screenX: 880, y: GROUND_Y, ducking: false, hidden: false, onGround: true, runCycle: 0, dashTimeLeft: 0, isInvulnerable: false };
-      const idleFarmer = { ...this.farmer, screenX: 640, walkCycle: this.time * 2, mode: FarmerMode.CHASE };
+      const idleTurkey = { ...this.turkey, screenX: 1150, y: GROUND_Y, ducking: false, hidden: false, onGround: true, runCycle: 0, dashTimeLeft: 0, isInvulnerable: false };
+      const idleFarmer = { ...this.farmer, screenX: 120, walkCycle: this.time * 2, mode: FarmerMode.CHASE };
       drawFarmer(ctx, idleFarmer, this.time);
       drawTurkey(ctx, idleTurkey, this.time);
     } else {
